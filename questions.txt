@@ -1,0 +1,21 @@
+# Level|Question|Choice 1|Choice 2|Choice 3|Choice 4|Correct number|Built-in explanation
+Beginner|What does System.out.println("Hi"); print?|"Hi" including the quotes|Hi followed by a line break|The word println|Nothing|2|The quotes mark the string in the code. They are not part of the printed value.
+Beginner|What is the value of 7 % 3?|0|2|1|3|3|The percent operator gives the remainder. Seven is two groups of three with one left.
+Beginner|Which Scanner method reads a whole line of text?|nextLine()|nextInt()|hasNextInt()|close()|1|nextLine() reads the remaining text on the current line including spaces.
+Beginner|What is the result of 7 / 2 when both values are int?|3.5|4|2|3|4|Integer division discards the fractional part. The result here is 3.
+Beginner|What is the value of the expression 5 < 3?|true|false|5|3|2|Five is bigger than three, so the comparison is false.
+Beginner|How many times does for (int i = 0; i < 3; i++) run its body?|2|4|3|0|3|The body runs for i equal to 0, 1 and 2. At 3 the condition is false.
+Beginner|What is the index of the first element in a Java array?|0|1|-1|The array length|1|Java arrays start at index 0.
+Beginner|Which expression gives the number of elements in the array nums?|nums.size()|nums.length()|length(nums)|nums.length|4|Array length is a field. Use nums.length without parentheses.
+Beginner|Which declaration stores the text UM in a String variable?|int school = "UM";|String school = "UM";|char school = 'UM';|boolean school = "UM";|2|A String stores text with double quotes. A char can hold just one character.
+Beginner|Which return statement is valid inside a method declared as int twice(int x)?|return;|return "2";|return x * 2;|return true;|3|An int method returns an integer value. Multiplying an int by 2 gives an int.
+Advanced|What is sum after int sum = 0; for (int i = 1; i <= 3; i++) { sum += i; }?|3|5|6|7|3|The loop adds 1, then 2, then 3. The total is 6.
+Advanced|What is the last valid index of int[] marks = new int[5];?|4|5|0|6|1|Five elements have indices 0 through 4.
+Advanced|What does if (x < 0 && x > 10) test for an int x?|Whether x is between 0 and 10|Whether x is zero|Whether x is outside the interval|A condition that is always false|4|The AND operator requires both comparisons to be true. No number can satisfy both.
+Advanced|What is printed by int[] a = {4, 7}; a[0] = a[1]; System.out.println(a[0]);?|4|7|0|An error|2|The assignment copies the value 7 from index 1 to index 0.
+Advanced|Which loop is best for visiting every element of array a once using index i?|for (int i = 1; i <= a.length; i++)|for (int i = 0; i <= a.length; i++)|for (int i = 0; i < a.length; i++)|for (int i = 1; i < a.length; i++)|3|Start at 0 and stop before a.length to visit every valid index.
+Advanced|What is x after int x = 3; if (x >= 3) { x++; } else { x--; }?|4|3|2|0|1|The first condition is true when x equals 3, so x is increased by one.
+Advanced|What kind of member is Question(String text) in a class named Question?|A variable|A method returning String|A method returning void|A constructor|4|A constructor has the same name as its class and has no return type.
+Advanced|What is the value of "Java".equals("java")?|true|false|0|It throws an exception|2|String.equals compares characters exactly. Uppercase J and lowercase j differ.
+Advanced|What is the default value of an element in a new int array?|0|null|1|-1|1|Java initializes int array elements to zero.
+Advanced|Why should a program catch NumberFormatException when parsing keyboard input?|To put the decimal point back|To convert every string to zero|To recover when the entered text is not a valid int|To force the keyboard to close|3|Integer.parseInt throws this exception for text such as abc. A catch block can ask again.
