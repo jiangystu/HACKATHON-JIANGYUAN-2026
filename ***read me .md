@@ -13,7 +13,7 @@ Start with the beginner quiz. A saved score of at least 7/10 unlocks Advanced. E
 
 ## AI setup
 
-Copy config.example.txt to config.txt beside Main.java. Enter your own API key and a model enabled for that key. Keep config.txt local. The default endpoint uses ILMU chat completions. Complete a quiz with a wrong answer and choose option 4 to try it. A missing key or service error displays the built-in explanation and returns you to the menu.
+Copy config.example.txt to config.txt beside Main.java. Enter your own OpenAI API key in config.txt. The example uses OpenAI Chat Completions with gpt-4.1-mini. Keep config.txt local. Complete a quiz with a wrong answer and choose option 4 to try it. A missing key or service error displays the built-in explanation and returns you to the menu.
 
 ## Text files
 
