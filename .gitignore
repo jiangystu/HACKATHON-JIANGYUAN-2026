@@ -1,6 +1,4 @@
-/build/
+config.txt
 *.class
-/config.txt
-/data/attempts.txt
-/data/progress_report.txt
-/data/ai_log.txt
+build/
+data/
