@@ -71,15 +71,22 @@ public class AIHelper {
             connection = (HttpURLConnection) endpoint.openConnection();
             connection.setInstanceFollowRedirects(false);
             connection.setConnectTimeout(5000);
-            connection.setReadTimeout(20000);
+            boolean useGpt62Sol = config.model.equals("gpt-6.2-sol");
+            connection.setReadTimeout(useGpt62Sol ? 45000 : 20000);
             connection.setRequestMethod("POST");
             connection.setRequestProperty("Authorization", "Bearer " + config.key);
             connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             connection.setRequestProperty("Accept", "application/json");
             connection.setDoOutput(true);
 
+            String tokenSettings = ",\"max_tokens\":1000";
+            if (useGpt62Sol) {
+                tokenSettings = ",\"max_completion_tokens\":1000,\"reasoning_effort\":\"low\"";
+            }
+
             String body = "{\"model\":" + JsonText.quote(config.model)
-                    + ",\"stream\":false,\"max_tokens\":1000,\"messages\":[{\"role\":\"user\",\"content\":"
+                    + ",\"stream\":false" + tokenSettings
+                    + ",\"messages\":[{\"role\":\"user\",\"content\":"
                     + JsonText.quote(prompt) + "}]}";
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
             connection.setFixedLengthStreamingMode(bytes.length);
