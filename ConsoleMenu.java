@@ -36,14 +36,10 @@ public class ConsoleMenu {
 
             switch (option) {
                 case 1:
-                    startQuiz(QuestionBank.BEGINNER);
+                    startQuiz(new BeginnerQuiz(bank));
                     break;
                 case 2:
-                    if (history.isAdvancedUnlocked()) {
-                        startQuiz(QuestionBank.ADVANCED);
-                    } else {
-                        System.out.println("Advanced quiz is locked. Score at least 70% in Beginner.");
-                    }
+                    startQuiz(new AdvancedQuiz(bank));
                     break;
                 case 3:
                     showProgress();
@@ -57,13 +53,31 @@ public class ConsoleMenu {
         }
     }
 
-    private void startQuiz(String level) {
-        QuizSession session = new QuizSession(level, bank);
-        QuizAttempt result = session.play(input);
-        if (result == null) {
+    private void startQuiz(QuizSession session) {
+        if (!session.canStart(history)) {
+            System.out.println("Advanced quiz is locked. Score at least 70% in Beginner.");
             return;
         }
 
+        System.out.println("\n" + session.getLevel() + " quiz. Enter 0 to return without saving.");
+        while (session.hasNextQuestion()) {
+            Question question = session.getCurrentQuestion();
+            System.out.println("\nQuestion " + session.getQuestionNumber() + " of " + session.getTotalQuestions());
+            question.print();
+            int selected = input.readNumber("Answer: ", 0, 4);
+            if (selected <= 0) {
+                System.out.println("Quiz cancelled. No attempt was saved.");
+                return;
+            }
+            if (session.answer(selected)) {
+                System.out.println("Correct.");
+            } else {
+                System.out.println("Correct answer: " + question.getCorrectAnswer());
+                System.out.println("Tip: " + question.getTip());
+            }
+        }
+
+        QuizAttempt result = session.finish();
         lastQuiz = session;
         System.out.printf(Locale.ROOT, "\nScore: %.0f%%.\n", result.getPercent());
         try {

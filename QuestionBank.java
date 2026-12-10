@@ -90,10 +90,19 @@ class Question {
     }
 
     public void print() {
-        System.out.println(text);
+        System.out.print(format());
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public String format() {
+        StringBuilder formatted = new StringBuilder(text).append('\n');
         for (int i = 0; i < choices.length; i++) {
-            System.out.println("  " + (i + 1) + ". " + choices[i]);
+            formatted.append("  ").append(i + 1).append(". ").append(choices[i]).append('\n');
         }
+        return formatted.toString();
     }
 
     public boolean isCorrect(int selected) {

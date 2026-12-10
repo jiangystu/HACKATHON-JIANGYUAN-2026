@@ -1,51 +1,62 @@
 import java.time.LocalDateTime;
 
 /** Runs a quiz and keeps wrong answers available for review until the program exits. */
-public class QuizSession {
+public abstract class QuizSession {
     private final String level;
     private final QuestionBank bank;
     private final Question[] missedQuestions;
     private final int[] missedChoices;
+    private final long started = System.nanoTime();
+    private int answered;
+    private int correct;
     private int missedCount;
 
-    public QuizSession(String level, QuestionBank bank) {
+    protected QuizSession(String level, QuestionBank bank) {
         this.level = level;
         this.bank = bank;
         missedQuestions = new Question[bank.getCount(level)];
         missedChoices = new int[missedQuestions.length];
     }
 
-    /** Returns null when the user quits before finishing. */
-    public QuizAttempt play(ConsoleInput input) {
-        int total = bank.getCount(level);
-        int correct = 0;
-        long started = System.nanoTime();
-        System.out.println("\n" + level + " quiz. Enter 0 to return without saving.");
+    public abstract boolean canStart(AttemptStore history);
 
-        for (int i = 0; i < total; i++) {
-            Question question = bank.getQuestion(level, i);
-            System.out.println("\nQuestion " + (i + 1) + " of " + total);
-            question.print();
-            int selected = input.readNumber("Answer: ", 0, 4);
-            if (selected <= 0) {
-                System.out.println("Quiz cancelled. No attempt was saved.");
-                return null;
-            }
+    public String getLevel() {
+        return level;
+    }
 
-            if (question.isCorrect(selected)) {
-                System.out.println("Correct.");
-                correct++;
-            } else {
-                System.out.println("Correct answer: " + question.getCorrectAnswer());
-                System.out.println("Tip: " + question.getTip());
-                missedQuestions[missedCount] = question;
-                missedChoices[missedCount] = selected;
-                missedCount++;
-            }
+    public int getTotalQuestions() {
+        return missedQuestions.length;
+    }
+
+    public int getQuestionNumber() {
+        return answered + 1;
+    }
+
+    public boolean hasNextQuestion() {
+        return answered < getTotalQuestions();
+    }
+
+    public Question getCurrentQuestion() {
+        return bank.getQuestion(level, answered);
+    }
+
+    public boolean answer(int selected) {
+        Question question = getCurrentQuestion();
+        boolean right = question.isCorrect(selected);
+        if (right) {
+            correct++;
+        } else {
+            missedQuestions[missedCount] = question;
+            missedChoices[missedCount] = selected;
+            missedCount++;
         }
+        answered++;
+        return right;
+    }
 
+    public QuizAttempt finish() {
         long seconds = (System.nanoTime() - started) / 1_000_000_000;
-        return new QuizAttempt(LocalDateTime.now().withNano(0), level, correct, total, seconds);
+        return new QuizAttempt(LocalDateTime.now().withNano(0), level, correct, getTotalQuestions(), seconds);
     }
 
     public int getMissedCount() {
